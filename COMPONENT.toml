@@ -1,0 +1,25 @@
+# ---
+# schema: .sigmaos-component JSON schema
+# ---
+
+[component]
+name = "sigmaos-alpm"
+kind = "library"
+version = "0.1.0"
+format = "cargo"
+id = "sigmaos-alpm"
+license = "GPL-3.0-or-later"
+description = "Arch Linux Package Management library: vercmp version comparison, repo/sync database parsing, dependency resolution primitives, and transaction planning for SigmaOS pacman"
+
+[component.metadata]
+category = "package-management"
+branch = "main"
+docs = "github-wiki"
+
+[contract]
+provides = ["alpm", "package-db", "dep-solver"]
+depends_on = []
+
+[maturity]
+status = "Beta"
+test_evidence = "unit tests in src/lib.rs"
