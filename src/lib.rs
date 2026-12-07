@@ -279,18 +279,21 @@ impl PackageMeta {
                 continue;
             }
             match f.as_str() {
-                "pkgname" => meta.pkgname = line.to_string(),
-                "pkgbase" => meta.pkgbase = Some(line.to_string()),
-                "pkgver" => meta.pkgver = line.to_string(),
-                "pkgdesc" => meta.pkgdesc = Some(line.to_string()),
+                // sync-db desc files use %NAME%/%VERSION%; installed
+                // metadata and tests may use pkgname/pkgver.
+                "pkgname" | "name" => meta.pkgname = line.to_string(),
+                "pkgbase" | "base" => meta.pkgbase = Some(line.to_string()),
+                "pkgver" | "version" => meta.pkgver = line.to_string(),
+                "pkgdesc" | "desc" => meta.pkgdesc = Some(line.to_string()),
                 "url" => meta.url = Some(line.to_string()),
                 "builddate" => meta.builddate = line.parse().ok(),
                 "packager" => meta.packager = Some(line.to_string()),
-                "size" => meta.size = line.parse().ok(),
+                "size" | "isize" => meta.size = line.parse().ok(),
                 "arch" => meta.arch = Some(line.to_string()),
                 "license" => meta.license.push(line.to_string()),
                 "replaces" => meta.replaces.push(line.to_string()),
                 "conflict" => meta.conflict.push(line.to_string()),
+                "provides" => meta.provides.push(line.to_string()),
                 "depend" | "depends" => meta.depend.push(line.to_string()),
                 "optdepend" | "optdepends" => meta.optdepend.push(line.to_string()),
                 "makedepend" | "makedepends" => meta.makedepend.push(line.to_string()),
@@ -343,7 +346,7 @@ impl PackageMeta {
 }
 
 /// A sync repository database: package name → versions available.
-#[derive(Debug, Default)]
+#[derive(Debug, Default, Serialize, Deserialize)]
 pub struct SyncDb {
     /// repo name → (pkgname → metas)
     pub repos: BTreeMap<String, BTreeMap<String, Vec<PackageMeta>>>,
@@ -406,6 +409,21 @@ impl SyncDb {
             }
         }
         out
+    }
+}
+
+impl SyncDb {
+    /// Persist the sync database as JSON.
+    pub fn save_to(&self, path: &std::path::Path) -> anyhow::Result<()> {
+        let json = serde_json::to_string_pretty(self)?;
+        std::fs::write(path, json)?;
+        Ok(())
+    }
+
+    /// Load a sync database from JSON written by `save_to`.
+    pub fn load_from(path: &std::path::Path) -> anyhow::Result<Self> {
+        let text = std::fs::read_to_string(path)?;
+        Ok(serde_json::from_str(&text)?)
     }
 }
 
