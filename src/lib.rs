@@ -500,7 +500,6 @@ impl fmt::Display for DepSpec {
 mod tests {
     use super::*;
 
-
     #[test]
     fn vercmp_basic_ordering() {
         // Arrange & Act & Assert
