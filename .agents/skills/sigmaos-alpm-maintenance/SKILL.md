@@ -1,6 +1,6 @@
 ---
 name: sigmaos-alpm-maintenance
-description: Maintain SigmaOS-alpm (package-management): Arch Linux Package Management library: vercmp version comparison, repo/sync database parsing, dependency resolution primitives, and transaction planning for SigmaOS pacman
+description: "Maintain SigmaOS-alpm (package-management): Arch Linux Package Management library: vercmp version comparison, repo/sync database parsing, dependency resolution primitives, and transaction planning for SigmaOS pacman"
 ---
 
 # SigmaOS-alpm Maintenance & Parity Skill
