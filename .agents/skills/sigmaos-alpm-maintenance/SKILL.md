@@ -16,10 +16,10 @@ Use this skill whenever modifying `SigmaOS-alpm` code, tests, manifests, or docu
 | **Description** | Arch Linux Package Management library: vercmp version comparison, repo/sync database parsing, dependency resolution primitives, and transaction planning for SigmaOS pacman |
 | **Version** | 0.1.0 |
 | **Kind** | library |
-| **Category** | Utilities |
+| **Category** | package-management |
 | **Language** | unknown |
 | **License** | GPL-3.0-or-later |
-| | **Tier** | Not recorded | |
+| **Tier** | Not recorded |
 | **Provides** | "alpm", "package-db", "dep-solver" |
 | **Depends on** | None declared |
 
@@ -44,9 +44,11 @@ Use this skill whenever modifying `SigmaOS-alpm` code, tests, manifests, or docu
 
 ### 3.2 Component-Specific Rules
 
-### Component-Specific Rules
-<Add domain-specific rules for this component's area of operation.>
-
+### Package Manager-Specific Rules
+- **Transaction Safety:** All install/remove/upgrade operations are atomic or rollback-safe.
+- **Backend Isolation:** APT, pacman-compatible, and memory adapters isolated behind `PackageBackend`.
+- **Argument Vectors:** Invoke system tools with argument vectors; never build shell commands from package names.
+- **Validation:** Validate package selectors before process execution; insert `--` option terminator before user-controlled args.
 
 ### 3.3 Build & Test Commands
 
@@ -60,7 +62,7 @@ Compare this component against open-source operating system equivalents. Never s
 
 | Competitor OS | Equivalent Feature | SigmaOS Status | Gap | Action |
 |---------------|-------------------|----------------|-----|--------|
-| GNU coreutils | CLI utilities | Multiple repos exist | `--json` output, deterministic exit codes | Add `--json` to all CLI tools |
+| Open-source OS equivalent | Core functionality | See STATUS.md | No competitor gap analysis recorded | Complete gap analysis for this component |
 
 ## 5. Verification Gate (before any commit)
 
