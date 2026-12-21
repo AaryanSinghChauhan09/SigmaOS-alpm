@@ -6,7 +6,7 @@ Arch Linux Package Management library: vercmp version comparison, repo/sync data
 
 SigmaOS-alpm is a SigmaOS component. **Kind:** library · **Category:** package-management
 
-**Provides:** `alpm` `package-db` `dep-solver`
+**Provides:** `alpm`, `package-db`, `dep-solver`
 
 **Depends on:** (none)
 
