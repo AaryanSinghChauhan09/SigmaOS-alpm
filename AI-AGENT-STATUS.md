@@ -8,7 +8,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-alpm
 - **Description:** Arch Linux Package Management library: vercmp version comparison, repo/sync database parsing, dependency resolution primitives, and transaction planning for SigmaOS pacman
-- **Implementation:** Rust crate — 2 source file(s), ~973 LOC
+- **Implementation:** Rust — 2 source file(s), ~973 LOC + 1 shell script(s), ~77 LOC
 - **Language:** rust · **Maturity:** Beta
 - **Tests:** no `tests/` dir · **CI workflows:** 1
 - **Last commit:** docs(readme): document real CLI and model (2026-12-21)
