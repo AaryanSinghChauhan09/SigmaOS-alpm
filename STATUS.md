@@ -9,7 +9,7 @@
 - **Component Metadata:** Name `sigmaos-alpm` · Version `0.1.0` · Kind `library` · Category `package-management`
 - **Declared Maturity:** `Beta` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
 - **Test Evidence:** unit tests in src/lib.rs
-- **Next Milestone:** Not recorded in COMPONENT.toml
+- **Next Milestone:** Tracked under `## What's next` below
 - **Primary Language & Build:** `Rust` (`Cargo.toml`)
 - **Codebase Footprint:** 3 source file(s), 994 non-empty LOC, 0 dedicated test file(s), Unit/Inline Tests: Yes
 - **Rust Safety Guard:** Yes (`#![forbid(unsafe_code)]` present)
