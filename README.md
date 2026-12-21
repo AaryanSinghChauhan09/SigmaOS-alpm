@@ -8,7 +8,7 @@ core that a real pacman frontend (SigmaOS-pacman) sits on.
 
 - **Category:** Package management
 - **Language:** Rust
-- **Provides:** `sigmaos-alpm`
+- **Provides:** `alpm`, `package-db`, `dep-solver`
 
 ## CLI
 
